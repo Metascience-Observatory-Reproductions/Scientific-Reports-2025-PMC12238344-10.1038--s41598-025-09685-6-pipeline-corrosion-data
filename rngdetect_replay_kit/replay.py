@@ -17,17 +17,41 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 GEN = {}
 
-# --- F1B1. Table 2, column 'X1': 20 values; numpy_legacy:uniform, seed 9, stream positions 0-19
+# --- F1B1. Table 2, column 'X4': 20 values; matlab:normal, seed 9, stream positions 849-868
+# MATLAB: rng(9); randn(869, 1)  -- positions 849-868 of that output,
+# exported from MATLAB itself into matlab_matlab_normal_seed9_849-868.txt (one draw per line, full precision)
+stream = np.full(869, np.nan)
+stream[849:869] = np.loadtxt(HERE / 'matlab_matlab_normal_seed9_849-868.txt', ndmin=1)
+z = stream[849:869]
+GEN['F1B1'] = 3.31593 + 1.30808 * z   # normal, mean 3.31593, sd 1.30808
+
+# --- F1B2. Table 2, column 'X5': 20 values; matlab:normal, seed 9, stream positions 1134-1153
+# MATLAB: rng(9); randn(1154, 1)  -- positions 1134-1153 of that output,
+# exported from MATLAB itself into matlab_matlab_normal_seed9_1134-1153.txt (one draw per line, full precision)
+stream = np.full(1154, np.nan)
+stream[1134:1154] = np.loadtxt(HERE / 'matlab_matlab_normal_seed9_1134-1153.txt', ndmin=1)
+z = stream[1134:1154]
+GEN['F1B2'] = 37.1202 + 0.7547 * z   # normal, mean 37.1202, sd 0.7547
+
+# --- F1B3. Table 2, column 'X3': 11 values; matlab:normal, seed 9, stream positions 573-583
+# MATLAB: rng(9); randn(584, 1)  -- positions 573-583 of that output,
+# exported from MATLAB itself into matlab_matlab_normal_seed9_573-583.txt (one draw per line, full precision)
+stream = np.full(584, np.nan)
+stream[573:584] = np.loadtxt(HERE / 'matlab_matlab_normal_seed9_573-583.txt', ndmin=1)
+z = stream[573:584]
+GEN['F1B3'] = 0.04669 + 0.02671 * z   # normal, mean 0.04669, sd 0.02671
+
+# --- F2B1. Table 2, column 'X1': 20 values; numpy_legacy:uniform, seed 9, stream positions 0-19
 rs = np.random.RandomState(9)
 stream = rs.random_sample(20)   # np.random.uniform / random_sample; MATLAB rng(9); rand
 u = stream[0:20]
-GEN['F1B1'] = 108.9 + 12.4 * u   # uniform on [108.9, 121.30000000000001)
+GEN['F2B1'] = 108.9 + 12.4 * u   # uniform on [108.9, 121.30000000000001)
 
-# --- F1B2. Table 2, column 'X2': 20 values; numpy_legacy:uniform, seed 9, stream positions 285-304
+# --- F2B2. Table 2, column 'X2': 20 values; numpy_legacy:uniform, seed 9, stream positions 285-304
 rs = np.random.RandomState(9)
 stream = rs.random_sample(305)   # np.random.uniform / random_sample; MATLAB rng(9); rand
 u = stream[285:305]
-GEN['F1B2'] = 6.03 + 0.95 * u   # uniform on [6.03, 6.98)
+GEN['F2B2'] = 6.03 + 0.95 * u   # uniform on [6.03, 6.98)
 
 # --- compare with the published values ----------------------------------------------
 rows = list(csv.DictReader(open(HERE / 'published_values.csv', encoding='utf-8')))

@@ -178,6 +178,12 @@ the table prints. All 100 pairs are identical.
   layer in the top 8 bits of its second 32-bit word; rejections use more doubles. Values 1–564
   use 570 doubles, so value 565 starts at double 571 (check 2). X4 starts at double 867 and X5
   at double 1157.
+- **The kit's generator table.** The "Generator details" section below lists the screen's blocks:
+  X1 and X2 from NumPy `rand`-equivalent draws, and X3–X5 as `matlab:normal` blocks whose draws are
+  MATLAB's exported `randn` values (`rngdetect_replay_kit/matlab_*.txt`). Its note that normal
+  draws are NumPy's polar method does not apply to those blocks. The kit's X3 block has only the
+  11 rows (10–20) whose normal draw is positive and uses the rounded SD 0.02671; the
+  `replay.py` above uses 0.026712 and `abs()` and covers all 20 rows.
 - **The screen.** The original screen, without MATLAB `randn` streams in its index, matched X1
   and X2. A rescreen of the other columns (`screen/out/`) matched X4, X5 and X3 rows 10–20; it
   fits signed values, so the absolute values in rows 6 and 9 hid rows 1–9 of X3.
@@ -185,7 +191,8 @@ the table prints. All 100 pairs are identical.
 ## Status
 
 - Found with `rngdetect` version 0.1.0 (Europe PMC table screen, 2026-11-08). Columns X3–X5 were
-  found on a rescreen with MATLAB `randn` streams on 2026-11-12.
+  found on a rescreen with MATLAB `randn` streams on 2026-11-12 and are listed in the screen's
+  2026-11-14 findings.
 - Reviewer verdict: *pending*.
 - The authors and the journal have not been contacted.
 - This repository documents a reproducible numerical match and does not establish how or why
@@ -200,7 +207,7 @@ that language), so you do not need to trust any detection tool: run them and com
 with the published values.
 
 The match was replayed independently and reviewed against the paper's text. The scripts and
-this write-up were prepared with AI assistance (Claude Opus 5.5); `replay.py` fails unless every
+this write-up were prepared with AI assistance (Claude Sonnet 5.5); `replay.py` fails unless every
 cell it reports as reproduced equals the published value, and any published cell that does not
 reproduce is listed under "Not explained".
 
@@ -221,14 +228,18 @@ cover the rest of the reproduction.
 
 | block | where | Python (NumPy) | MATLAB / R | stream positions | values reproduced |
 |---|---|---|---|---|---|
-| F1B1 | Table 2, column 'X1' | `np.random.seed(9)`, then `108.9 + 12.4 * np.random.random_sample(20)` | `rng(9)`, then `108.9 + 12.4 * rand(20, 1)` | 0–19 | 20 of 20 |
-| F1B2 | Table 2, column 'X2' | `np.random.seed(9)`, then `6.03 + 0.95 * np.random.random_sample(305)` | `rng(9)`, then `6.03 + 0.95 * rand(305, 1)` | 285–304 | 20 of 20 |
+| F1B1 | Table 2, column 'X4' | `matlab:normal`, seed 9, value = `3.31593 + 1.30808 * draw` | — | 849–868 | 20 of 20 |
+| F1B2 | Table 2, column 'X5' | `matlab:normal`, seed 9, value = `37.1202 + 0.7547 * draw` | — | 1134–1153 | 20 of 20 |
+| F1B3 | Table 2, column 'X3' | `matlab:normal`, seed 9, value = `0.04669 + 0.02671 * draw` | — | 573–583 | 11 of 11 |
+| F2B1 | Table 2, column 'X1' | `np.random.seed(9)`, then `108.9 + 12.4 * np.random.random_sample(20)` | `rng(9)`, then `108.9 + 12.4 * rand(20, 1)` | 0–19 | 20 of 20 |
+| F2B2 | Table 2, column 'X2' | `np.random.seed(9)`, then `6.03 + 0.95 * np.random.random_sample(305)` | `rng(9)`, then `6.03 + 0.95 * rand(305, 1)` | 285–304 | 20 of 20 |
 
 - **Stream positions** are 0-based draws after seeding. A block starting at position *k* takes
   the values that follow the first *k* draws; the code draws through the block's last position
   and keeps the block's slice (see `replay.py`).
 - **Consecutive blocks.** Blocks under one seed whose positions follow on from each other are
   consistent with one run of the generator drawing them in order.
+- **Normal draws** count standard-normal values (NumPy's legacy polar method, generated in pairs).
 - **MATLAB.** `rng(seed); rand` gives the same stream as NumPy's `RandomState(seed).random_sample`;
   `rng('default')` is seed 5489. `replay.m` runs in MATLAB and in GNU Octave (Octave loads the
   MT19937 state file).
@@ -247,7 +258,7 @@ cover the rest of the reproduction.
 | `compare.csv` | published, generated and difference for every reproduced cell |
 | `screen/` | `rngdetect screen` runs on the unmatched columns and the whole article |
 | `requirements.txt` | `numpy` |
-| `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
+| `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), the exported `matlab_*.txt` draws, and the `compare.csv` they write |
 
 ## Run
 

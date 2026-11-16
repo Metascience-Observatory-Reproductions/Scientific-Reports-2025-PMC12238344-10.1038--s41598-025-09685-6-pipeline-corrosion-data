@@ -8,14 +8,17 @@ columns, neighbouring blocks or other tables, and it does not judge what the pap
 | check | result |
 |---|---|
 | emitted `replay.py` = the detector's stream definitions | True |
-| `python replay.py` | 40 of 40 claimed values reproduced. |
+| `python replay.py` | 91 of 91 claimed values reproduced. |
 | `Rscript replay.R` | not applicable |
 | `octave replay.m` | 40 of 40 claimed values reproduced in MATLAB/Octave. |
 
 | block | where | generator, seed | stream positions | map | values |
 |---|---|---|---|---|---|
-| F1B1 | Table 2, column 'X1' | `numpy_legacy:uniform`, 9 | 0-19 | `108.9 + 12.4 * u` | 20 claimed |
-| F1B2 | Table 2, column 'X2' | `numpy_legacy:uniform`, 9 | 285-304 | `6.03 + 0.95 * u` | 20 claimed |
+| F1B1 | Table 2, column 'X4' | `matlab:normal`, 9 | 849-868 | `3.31593 + 1.30808 * z` | 20 claimed |
+| F1B2 | Table 2, column 'X5' | `matlab:normal`, 9 | 1134-1153 | `37.1202 + 0.7547 * z` | 20 claimed |
+| F1B3 | Table 2, column 'X3' | `matlab:normal`, 9 | 573-583 | `0.04669 + 0.02671 * z` | 11 claimed |
+| F2B1 | Table 2, column 'X1' | `numpy_legacy:uniform`, 9 | 0-19 | `108.9 + 12.4 * u` | 20 claimed |
+| F2B2 | Table 2, column 'X2' | `numpy_legacy:uniform`, 9 | 285-304 | `6.03 + 0.95 * u` | 20 claimed |
 
 Notes:
 - `published` is the value as the screen read it. For tables, `cell_text` in `published_values.csv`
